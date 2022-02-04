@@ -3,5 +3,5 @@
 
 ### Schèma infrastructure ICT-239
 
-!["TG BEENOI"](img/schemainfra239.PNG)
+!["chèma infrastructure ICT-239"](schemainfra239.PNG)
 
