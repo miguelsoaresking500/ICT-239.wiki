@@ -3,5 +3,5 @@
 
 ### Schèma infrastructure ICT-239
 
-![Schema](schemainfra239.png "")
+!["Schema"](img/schemainfra239.PNG )
 
