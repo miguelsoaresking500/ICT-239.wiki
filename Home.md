@@ -3,7 +3,7 @@
 
 ### Schèma infrastructure ICT-239
 
-!["schèma infrastructure ICT-239"](SchemaInfra239.png)
+!["schèma infrastructure ICT-239"](SchemaInfra_239.png)
 
 #### Savoir le Hash d'un ficher (ISO DEBIAN) 
 CertUtil -hashfile debian-11.2.0-amd64-netinst.iso sha512
