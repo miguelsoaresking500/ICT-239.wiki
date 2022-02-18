@@ -154,7 +154,7 @@ admin ALL=(ALL) NOPASSWD: ALL
 
 
 
-se connecter avec apacheadmin
+se connecter avec apacheadmin 
 apt-get install openssh-server
 ssh-keygen -t rsa -b 4096
 ssh-copy-id apacheadmin@192.168.126.130
@@ -181,3 +181,32 @@ Le service doit être redemarre pour que les changements s'appliquent
 
 
 systemctl restart ssh
+
+
+To Change the language we need to use the following command in root:
+
+
+
+export LANG=en_US.UTF-8
+
+
+
+export LANGUAGE=en_US.UTF-8
+
+
+
+export PATH=$PATH:/usr/sbin
+
+
+
+dpkg-reconfigure locales
+
+
+
+
+
+Select EN US UTF-8
+
+If your language does not appear, choose C.UTF-8 instead
+
+Reboot you Debian machine and your language will be automatically used.
