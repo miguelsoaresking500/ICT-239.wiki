@@ -149,3 +149,35 @@ sudo nano -w /etc/sudoers
 #### Ne pas demander de mot de pass
 
 admin ALL=(ALL) NOPASSWD: ALL
+
+## Installation d'un serveur SSH avec authorisation via certificats
+
+
+
+se connecter avec apacheadmin
+apt-get install openssh-server
+ssh-keygen -t rsa -b 4096
+ssh-copy-id apacheadmin@192.168.126.130
+copier le clé id_rsa de la machine linux sur le poste qui doit se connecter
+
+
+
+### Desactivation du SSH par mot de passe
+
+
+
+nano /etc/ssh/sshd_config
+
+
+
+PasswordAuthentication --> no
+ChallengeResponseAuthentication --> no
+UsePAM --> no
+
+
+
+Le service doit être redemarre pour que les changements s'appliquent
+
+
+
+systemctl restart ssh
