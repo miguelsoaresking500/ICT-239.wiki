@@ -154,7 +154,7 @@ admin ALL=(ALL) NOPASSWD: ALL
 
 
 
-se connecter avec apacheadmin
+se connecter avec apacheadmin 
 apt-get install openssh-server
 ssh-keygen -t rsa -b 4096
 ssh-copy-id apacheadmin@192.168.126.130
@@ -181,3 +181,168 @@ Le service doit être redemarre pour que les changements s'appliquent
 
 
 systemctl restart ssh
+
+
+To Change the language we need to use the following command in root:
+
+
+
+export LANG=en_US.UTF-8
+
+
+
+export LANGUAGE=en_US.UTF-8
+
+
+
+export PATH=$PATH:/usr/sbin
+
+
+
+dpkg-reconfigure locales
+
+
+
+
+
+Select EN US UTF-8
+
+If your language does not appear, choose C.UTF-8 instead
+
+Reboot you Debian machine and your language will be automatically used.
+
+## Create a new user account named `apacheadmin`
+
+To crate a new user account, we need to use the following command:
+
+
+
+```
+
+/sbin/adduser username
+
+```
+
+In our case we will create a new user named `apacheadmin` so the command will be:
+
+
+
+```
+
+/sbin/adduser apacheadmin
+
+```
+
+For the password, we will use the password : `Pa$$w0rd`
+
+
+
+We need to add apacheadmin to the admin group with the following command:
+
+
+
+```
+
+/sbin/usermod -aG sudo apacheadmin
+
+```
+
+
+
+Add apacheadmin to the sudo group by adding the following line to the visudo file:
+
+
+
+```
+
+sudo visudo
+
+```
+
+Add this line to the visudo file:
+
+```
+
+apacheadmin ALL=(ALL) NOPASSWD:ALL
+
+```
+
+
+
+## Add a SSH key to avoid connexion
+
+
+
+We need to generate a ssh key with the following software:  
+
+
+
+Puttygen generate key and move the mouse on the window  
+
+
+
+Save private key somewhere secured  
+
+
+
+Create a directory with the user apacheadmin named `.shh` in /home/apacheadmin  
+
+
+
+change right of `.shh` with the following command:
+
+```
+
+chmod 700
+
+```
+
+
+
+In the `.shh` directory create a file named `authorized_keys` and past in it the public you've just generated
+
+
+
+change right of `authorized_keys` with the following command:
+
+```
+
+chmod 600
+
+```
+
+
+
+Save the file and go on putty connection/SSH/Auth and private key click on browse, select your key you've saved
+
+
+
+Try to login with putty with adminapache
+
+
+
+## Remove the password for SSH login
+
+
+
+Use this command to remove the password:
+
+```
+
+nano /etc/ssh/sshd_config
+
+```
+
+In the file edit to change these values :
+
+```
+
+PasswordAuthentication --> no
+
+ChallengeResponseAuthentication --> no
+
+UsePAM --> no
+
+```
+
+After save the file

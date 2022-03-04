@@ -210,3 +210,239 @@ Select EN US UTF-8
 If your language does not appear, choose C.UTF-8 instead
 
 Reboot you Debian machine and your language will be automatically used.
+
+## Create a new user account named `apacheadmin`
+
+To crate a new user account, we need to use the following command:
+
+
+
+```
+
+/sbin/adduser username
+
+```
+
+In our case we will create a new user named `apacheadmin` so the command will be:
+
+
+
+```
+
+/sbin/adduser apacheadmin
+
+```
+
+For the password, we will use the password : `Pa$$w0rd`
+
+
+
+We need to add apacheadmin to the admin group with the following command:
+
+
+
+```
+
+/sbin/usermod -aG sudo apacheadmin
+
+```
+
+
+
+Add apacheadmin to the sudo group by adding the following line to the visudo file:
+
+
+
+```
+
+sudo visudo
+
+```
+
+Add this line to the visudo file:
+
+```
+
+apacheadmin ALL=(ALL) NOPASSWD:ALL
+
+```
+
+
+
+## Add a SSH key to avoid connexion
+
+
+
+We need to generate a ssh key with the following software:  
+
+
+
+Puttygen generate key and move the mouse on the window  
+
+
+
+Save private key somewhere secured  
+
+
+
+Create a directory with the user apacheadmin named `.shh` in /home/apacheadmin  
+
+
+
+change right of `.shh` with the following command:
+
+```
+
+chmod 700
+
+```
+
+
+
+In the `.shh` directory create a file named `authorized_keys` and past in it the public you've just generated
+
+
+
+change right of `authorized_keys` with the following command:
+
+```
+
+chmod 600
+
+```
+
+
+
+Save the file and go on putty connection/SSH/Auth and private key click on browse, select your key you've saved
+
+
+
+Try to login with putty with adminapache
+
+
+
+## Remove the password for SSH login
+
+
+
+Use this command to remove the password:
+
+```
+
+nano /etc/ssh/sshd_config
+
+```
+
+In the file edit to change these values :
+
+```
+
+PasswordAuthentication --> no
+
+ChallengeResponseAuthentication --> no
+
+UsePAM --> no
+
+```
+
+After save the file
+
+# Installation d'Apache2
+
+### Installation d'Apache2
+Installez le serveur web Apache2
+
+     apt-get install apache2
+Quels paquets prérequis seront installés en même temps que le serveur ?
+
+Et voilà c'est fait ! Vous avez installé Apache sur votre serveur Linux.
+
+### Contrôles
+Partons du principe que tout s'est bien passé.
+
+Connectez-vous au serveur Apache depuis le navigateur de votre poste de travail en tapant dans la barre d'adresse http ://nom_du_serveur
+
+### Navigateur Lynx
+Installez Lynx, un navigateur textuel
+
+	apt-get install lynx
+Lancez Lynx sur localhost. Qu’affiche-t-il ?
+
+Si tout va bien, vous aurez le même message que dans la page vue précédemment:
+
+Debian Logo Apache2 Debian Default Page
+   It works!
+   
+### Dossiers et fichiers
+Tous les fichiers de configuration de Apache2 sont dans le dossier /etc/apache2
+
+apache2.conf est le fichier principal de configuration c'est à partir de lui que tous les autres fichiers sont chargés ;
+ports.conf contient la directive listen qui spécifie les adresses et les ports d'écoutes ;
+envvars contient les variables d'environnement du serveur apache2;
+magic il s’agit du fichier de configuration du module mod_magic_mime qui définit le comportement du serveur vis-à-vis de certains fichiers.
+mods-available contient la liste des modules d'apache installés
+mods-enabled celle des modules utilisés
+sites-available contient la liste des vhosts installés
+sites-enabled celle des vhosts utilisés
+conf-available contient la liste des configurations tierces installées
+conf-enabled celle des configurations utilisées
+
+### Modules
+Utiliser la commande apache2ctl -t -D DUMP_MODULES pour lister les modules apache2 chargés ?
+
+### Logs
+Les vérifications du bon fonctionnement de votre serveur peuvent se faire au travers ses fichiers de log :
+
+tail /var/log/syslog
+tail /var/log/apache2/access.log
+tail /var/log/apache2/error.log
+Observez l'activité sur votre serveur en temps réel. Ouvrez une nouvelle fenêtre terminal dans laquelle vous tapez tail -f /var/log/apache2/access.log
+
+### Documentation d'Apache
+Installez la documentation d'Apache localement
+
+  apt-get install apache2-doc
+Comment accéder à cette documentation et où se trouvent les pages HTML de la documentation que vous venez d'installer ?
+
+  more /etc/apache2/conf-enabled/apache2-doc.conf
+  
+ ### Démarrer et arrêter un serveur Apache
+#### Arrêt du deamon
+#### Arrêtez votre serveur Apache.
+
+  /etc/init.d/apache2 stop
+#### Contrôlez que votre serveur est réellement arrêté.
+
+  ps aux | grep apache
+#### Si cela ne marche toujours pas, vous pouvez tenter d'arrêter Apache brutalement :
+
+  killall apache
+
+#### Démarrage du deamon
+#### Démarrez votre serveur Apache.
+
+
+  /etc/init.d/apache2 start
+Contrôlez que votre serveur a réellement démarré.
+
+
+  ps aux | grep apache
+#### Redémarrage du deamon
+#### Redémarrez votre serveur Apache.
+
+  /etc/init.d/apache2 restart
+ 
+## Commandes utilies
+ 
+     apache2ctl stop -> stop apache server
+     apache2ctl start -> start apache server
+     apache2ctl restart -> restart apache server
+     apache2ctl configtest -> check apache server config
+     apache2ctl graceful ->  Gracefully restarts the Apache daemon by sending it a SIGUSR1. If the daemon is not running, it is started. This differs from a normal restart in that currently openconnections are not aborted. A side effect is that oldlog files will not be closed immediately.
+     apache2ctl graceful-stop -> Gracefully stops the Apache httpd daemon
+     apache2ctl status -> shows the status of apache server
+     apache2ctl fullstatus -> shoes the full status of apache server
+
+    $ lynx http://localhost/server-status ->
+
+     /etc/init.d/apache2 reload ->
